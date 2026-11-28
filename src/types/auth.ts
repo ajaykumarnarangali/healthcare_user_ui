@@ -56,8 +56,11 @@ export type DoctorPermission =
     | 'earning:manage'
     | 'profile:view'
     | 'profile:update'
+    | 'payment_info:view'
+    | 'professional_info:view'
     | 'settings:view'
     | 'settings:update';
+
 
 
 export type PatientPermission =

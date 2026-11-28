@@ -19,7 +19,7 @@ export default function NotFoundPage() {
 
                 <Link
                     to="/"
-                    className="mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"
+                    className="mt-6 inline-flex text-white h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"
                 >
                     Return Home
                 </Link>

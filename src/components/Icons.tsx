@@ -19,6 +19,46 @@ const I = ({ d, size = 20, className = "", style }: IconProps & { d: string }) =
     </svg>
 );
 
+export const IconBriefcase = (p: IconProps) => (
+    <svg
+        width={p.size ?? 20}
+        height={p.size ?? 20}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={p.className}
+        style={p.style}
+    >
+        <rect x="3" y="7" width="18" height="14" rx="2" />
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+        <path d="M3 12h18" />
+        <path d="M10 12v2h4v-2" />
+    </svg>
+);
+
+export const IconWallet = (p: IconProps) => (
+    <svg
+        width={p.size ?? 20}
+        height={p.size ?? 20}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={p.className}
+        style={p.style}
+    >
+        <rect x="3" y="5" width="18" height="15" rx="2" />
+        <path d="M3 9h18" />
+        <path d="M16 14h2" />
+        <path d="M3 5V4a2 2 0 0 1 2-2h14" />
+    </svg>
+);
+
 export const IconDashboard = (p: IconProps) => (
     <svg width={p.size ?? 20} height={p.size ?? 20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={p.className} style={p.style}>
         <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" />
@@ -40,6 +80,24 @@ export const IconHospital = (p: IconProps) => (
 export const IconCalendar = (p: IconProps) => (
     <svg width={p.size ?? 20} height={p.size ?? 20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={p.className} style={p.style}>
         <rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" />
+    </svg>
+);
+
+export const IconClose = (p: IconProps) => (
+    <svg
+        width={p.size ?? 20}
+        height={p.size ?? 20}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={p.className}
+        style={p.style}
+    >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
     </svg>
 );
 

@@ -20,6 +20,8 @@ type DoctorAppSection =
     | 'notifications'
     | 'earnings'
     | 'profile'
+    | 'professional-info'
+    | 'payment-info'
     | 'settings';
 
 type DoctorSidebarItem = {

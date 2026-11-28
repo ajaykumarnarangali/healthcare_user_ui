@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router-dom";
 import DoctorLayout from "../layouts/DoctorLayout";
 import DoctorDashboard from "../features/dashboard/pages/DoctorDashboard";
 import ProfileManagement from "../features/user/pages/ProfileManagement";
+import ProfessionalInfo from "../features/user/pages/ProfessionalInfo";
 
 const doctorRoutes: RouteObject[] = [
     {
@@ -52,8 +53,16 @@ const doctorRoutes: RouteObject[] = [
                 element: <div>Doctor Earnings & Payments</div>,
             },
             {
+                path: "payment-info",
+                element: <div>Doctor Payout Details</div>,
+            },
+            {
                 path: "profile",
                 element: <ProfileManagement />,
+            },
+            {
+                path: "professional-info",
+                element: <ProfessionalInfo />,
             },
             {
                 path: "settings",

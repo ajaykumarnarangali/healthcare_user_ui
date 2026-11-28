@@ -15,7 +15,9 @@ import {
     IconCreditCard,
     IconSettings,
     IconHospital,
-    IconDoctor
+    IconDoctor,
+    IconWallet,
+    IconBriefcase
 } from "../components/Icons";
 
 function getDoctorSidebarData(): DoctorSidebarGroup[] {
@@ -121,17 +123,31 @@ function getDoctorSidebarData(): DoctorSidebarGroup[] {
             items: [
                 {
                     id: 'earnings',
-                    label: 'Earnings & Payments',
+                    label: 'Earnings',
                     path: '/doctor/earnings',
                     Icon: IconCreditCard,
                     permission: 'earning:view',
                 },
                 {
+                    id: 'payment-info',
+                    label: 'Payout Details',
+                    path: '/doctor/payment-info',
+                    Icon: IconWallet,
+                    permission: 'payment_info:view',
+                },
+                {
                     id: 'profile',
-                    label: 'My Profile',
+                    label: 'Profile',
                     path: '/doctor/profile',
                     Icon: IconUser,
                     permission: 'profile:view',
+                },
+                {
+                    id: 'professional-info',
+                    label: 'Professional Info',
+                    path: '/doctor/professional-info',
+                    Icon: IconBriefcase,
+                    permission: 'professional_info:view',
                 },
                 {
                     id: 'settings',
@@ -141,7 +157,7 @@ function getDoctorSidebarData(): DoctorSidebarGroup[] {
                     permission: 'settings:view',
                 },
             ],
-        },
+        }
     ];
 }
 
