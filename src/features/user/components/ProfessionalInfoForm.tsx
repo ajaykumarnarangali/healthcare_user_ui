@@ -1,34 +1,88 @@
 import { FormProvider, useForm } from "react-hook-form";
 import IndependentPracticeForm from "./IndependentPracticeForm";
 import ProfessionalDetailsForm from "./ProfessionalDetailsForm";
-import type { ProfessionalInfoFormData } from "../schemas/user.professional";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+    getProfessionalSchema,
+    type ProfessionalInfoFormData,
+    type ProfessionalInfoSubmitData
+} from "../schemas/user.professional";
+import { useState } from "react";
 
 
 interface ProfessionalInfoFormProps {
     mode: "create" | "edit";
-    handleFormSubmit: (data: ProfessionalInfoFormData) => Promise<void>;
+    initFormData: ProfessionalInfoFormData
+    handleFormSubmit: (data: ProfessionalInfoSubmitData) => Promise<void>;
 }
-function ProfessionalInfoForm({ mode, handleFormSubmit }: ProfessionalInfoFormProps) {
+function ProfessionalInfoForm({ mode, initFormData, handleFormSubmit }: ProfessionalInfoFormProps) {
 
-    const methods = useForm();
+    const schema = getProfessionalSchema(mode);
+    const [isFormEditable, setFormEditable] = useState<boolean>(mode === "create");
+    const methods = useForm<ProfessionalInfoFormData, any, ProfessionalInfoSubmitData>({
+        resolver: zodResolver(schema),
+        defaultValues: initFormData
+    });
+
     return (
         <div>
             <FormProvider {...methods}>
-                <form className="pb-4 md:pb-6 lg:pb-10" onSubmit={methods.handleSubmit(handleFormSubmit)}>
-                    <ProfessionalDetailsForm />
-                    <IndependentPracticeForm />
+                <form className="pb-4 md:pb-6 lg:pb-10"
+                    onSubmit={methods.handleSubmit(
+                        handleFormSubmit,
+                        (errors) => console.log("Form validation errors:", errors)
+                    )}
+                >
+                    <ProfessionalDetailsForm
+                        formManagement={{ isFormEditable }}
+                    />
+                    <IndependentPracticeForm
+                        formManagement={{ isFormEditable }}
+                    />
+                    <div className="flex w-full justify-end gap-2 mt-4">
+                        {
+                            mode === "create" && (
+                                <button
+                                    type="submit"
+                                    className="flex gap-2 text-[13px] font-semibold text-primary border
+                                        rounded-lg border-primary items-center px-4 py-[10px]
+                                        hover:bg-primary hover:text-white
+                                        transition-colors duration-200 ease-in-out"
+                                >
+                                    {methods.formState.isSubmitting ? "Creating..." : "Create Profile"}
+                                </button>
+                            )
+                        }
+                        {
+                            mode === "edit" && (isFormEditable ? (
+                                <>
+                                    <button
+                                        type="button"
+                                        // onClick={handleCancel}
+                                        className="flex gap-2 text-[13px] text-text border rounded-lg border-[#E1E5EA] items-center px-4 py-[10px]"
+                                    >
+                                        Cancel
+                                    </button>
 
-                    <button
-                        type="submit"
-                        className="flex gap-2 mt-4 text-nowrap text-[13px] text-white font-semibold 
-                        rounded-lg items-center px-4 py-[10px] bg-primary"
-                    >
-                        {methods.formState.isSubmitting
-                            ? "Saving..."
-                            : mode === "create"
-                                ? "Create Professional Profile"
-                                : "Save Changes"}
-                    </button>
+                                    <button
+                                        type="submit"
+                                        className="flex gap-2 text-nowrap text-[13px] text-white font-bold rounded-lg items-center px-4 py-[10px] bg-primary"
+                                    >
+                                        {methods.formState.isSubmitting ? "Saving..." : "Save Changes"}
+                                    </button>
+                                </>
+                            ) :
+                                (
+                                    <button
+                                        type="button"
+                                        className="flex gap-2 text-[13px] font-semibold text-primary border rounded-lg border-primary items-center px-4 py-[10px]"
+                                        onClick={() => setFormEditable?.(true)}
+                                    >
+                                        Edit Profile
+                                    </button>
+                                ))
+                        }
+                    </div>
                 </form>
             </FormProvider>
         </div>

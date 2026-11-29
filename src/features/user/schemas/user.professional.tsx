@@ -70,32 +70,93 @@ export const professionalInfoSchema = z.object({
 
     independentPracticeEnabled: z.boolean().optional(),
 
-    latitude: z.string()
-        .trim()
-        .transform(value => value === "" ? undefined : Number(value))
-        .pipe(
-            z.number()
-                .min(-90, "Latitude must be between -90 and 90")
-                .max(90, "Latitude must be between -90 and 90")
-                .optional()
-        )
+    latitude: z.number()
+        .min(-90, "Latitude must be between -90 and 90")
+        .max(90, "Latitude must be between -90 and 90")
         .optional(),
 
-    longitude: z.string()
-        .trim()
-        .transform(value => value === "" ? undefined : Number(value))
-        .pipe(
-            z.number()
-                .min(-180, "Longitude must be between -180 and 180")
-                .max(180, "Longitude must be between -180 and 180")
-                .optional()
-        )
+    longitude: z.number()
+        .min(-180, "Longitude must be between -180 and 180")
+        .max(180, "Longitude must be between -180 and 180")
         .optional(),
 
     offlineConsultationEnabled: z.boolean().optional(),
     onlineConsultationEnabled: z.boolean().optional(),
 });
 
-export type ProfessionalInfoFormData = z.infer<
-    typeof professionalInfoSchema
->;
+export function getProfessionalSchema(mode: "create" | "edit") {
+    return professionalInfoSchema.superRefine((data, ctx) => {
+        if (mode === "create") {
+            const requiredFields = [
+                { field: "licenseNumber", label: "Medical license number" },
+                { field: "specialization", label: "Specialization" },
+                { field: "qualification", label: "Qualification" },
+                { field: "experienceYears", label: "Experience years" },
+            ] as const;
+
+            for (const { field, label } of requiredFields) {
+                if (!data[field]) {
+                    ctx.addIssue({
+                        code: "custom",
+                        path: [field],
+                        message: `${label} is required`,
+                    });
+                }
+            }
+        }
+        if (data.independentPracticeEnabled) {
+            const clinicRequiredFields = [
+                { field: "clinicAddress", label: "Clinic address" },
+            ] as const;
+
+            for (const { field, label } of clinicRequiredFields) {
+                if (!data[field]) {
+                    ctx.addIssue({
+                        code: "custom",
+                        path: [field],
+                        message: `${label} is required`,
+                    });
+                }
+            }
+
+            if (
+                !data.offlineConsultationEnabled &&
+                !data.onlineConsultationEnabled
+            ) {
+                ctx.addIssue({
+                    code: "custom",
+                    path: ["offlineConsultationEnabled"],
+                    message: "Select at least one consultation mode",
+                });
+            }
+        }
+
+        if (
+            (data.latitude !== undefined && data.longitude === undefined) ||
+            (data.latitude === undefined && data.longitude !== undefined)
+        ) {
+            ctx.addIssue({
+                code: "custom",
+                path: ["latitude"],
+                message: "Both latitude and longitude must be provided together",
+            });
+        }
+    });
+}
+
+export type ProfessionalInfoFormData = z.input<typeof professionalInfoSchema>;
+export type ProfessionalInfoSubmitData = z.output<typeof professionalInfoSchema>;
+
+export const ProfessionalInfoInitFormData: ProfessionalInfoFormData = {
+    licenseNumber: "",
+    experienceYears: "",
+    specialization: "",
+    qualification: "",
+    clinicAddress: "",
+    bio: "",
+    independentPracticeEnabled: false,
+    latitude: undefined,
+    longitude: undefined,
+    offlineConsultationEnabled: false,
+    onlineConsultationEnabled: false,
+};

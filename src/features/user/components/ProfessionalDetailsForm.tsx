@@ -1,7 +1,14 @@
-import React from 'react'
+import { useFormContext } from 'react-hook-form';
+import type { ProfessionalInfoFormData } from '../schemas/user.professional';
 
-function ProfessionalDetailsForm() {
+type ProfessionalDetailsFormProps = {
+    formManagement: {
+        isFormEditable: boolean;
+    };
+};
+function ProfessionalDetailsForm({ formManagement }: ProfessionalDetailsFormProps) {
 
+    const { isFormEditable } = formManagement;
     const inputClass = `h-[42px] w-full px-3 border rounded-lg outline-none text-xs 
                         bg-slate-100 border-slate-200 text-text-muted cursor-default`;
 
@@ -10,6 +17,11 @@ function ProfessionalDetailsForm() {
             ? "border-red-500 focus:ring-2 focus:ring-red-500/10"
             : ""
         }`;
+
+    const {
+        register: registerField,
+        formState: { errors }
+    } = useFormContext<ProfessionalInfoFormData>();
 
     return (
         <div>
@@ -44,15 +56,22 @@ function ProfessionalDetailsForm() {
                     {/* License Number */}
                     <div className="flex flex-col gap-2">
                         <label htmlFor="licenseNumber" className="text-xs uppercase font-semibold text-text-muted">
-                            License Number <span className="text-red-500">*</span>
+                            Medical License Number <span className="text-red-500">*</span>
                         </label>
                         <input
                             id="licenseNumber"
                             type="text"
                             placeholder="Enter medical license number"
-                            readOnly={false}
-                            className={`${getErrorInputClass(false)} placeholder:text-xs`}
+                            readOnly={!isFormEditable}
+                            {...registerField("licenseNumber")}
+                            aria-invalid={!!errors.licenseNumber}
+                            className={`${getErrorInputClass(!!errors.licenseNumber)} placeholder:text-xs`}
                         />
+                        {errors.licenseNumber && (
+                            <p className="text-xs text-red-600" role="alert">
+                                {errors.licenseNumber.message}
+                            </p>
+                        )}
                     </div>
 
                     {/* Specialization */}
@@ -64,9 +83,16 @@ function ProfessionalDetailsForm() {
                             id="specialization"
                             type="text"
                             placeholder="Enter your specialization"
-                            readOnly={false}
-                            className={`${getErrorInputClass(false)} placeholder:text-xs`}
+                            readOnly={!isFormEditable}
+                            {...registerField("specialization")}
+                            aria-invalid={!!errors.specialization}
+                            className={`${getErrorInputClass(!!errors.specialization)} placeholder:text-xs`}
                         />
+                        {errors.specialization && (
+                            <p className="text-xs text-red-600" role="alert">
+                                {errors.specialization.message}
+                            </p>
+                        )}
                     </div>
 
                     {/* Qualification */}
@@ -78,15 +104,22 @@ function ProfessionalDetailsForm() {
                             id="qualification"
                             type="text"
                             placeholder="Enter your qualification"
-                            readOnly={false}
-                            className={`${getErrorInputClass(false)} placeholder:text-xs`}
+                            readOnly={!isFormEditable}
+                            {...registerField("qualification")}
+                            aria-invalid={!!errors.qualification}
+                            className={`${getErrorInputClass(!!errors.qualification)} placeholder:text-xs`}
                         />
+                        {errors.qualification && (
+                            <p className="text-xs text-red-600" role="alert">
+                                {errors.qualification.message}
+                            </p>
+                        )}
                     </div>
 
                     {/* Experience Years */}
                     <div className="flex flex-col gap-2">
                         <label htmlFor="experienceYears" className="text-xs uppercase font-semibold text-text-muted">
-                            Years of Experience
+                            Years of Experience <span className="text-red-500">*</span>
                         </label>
                         <input
                             id="experienceYears"
@@ -94,9 +127,16 @@ function ProfessionalDetailsForm() {
                             step="0.1"
                             min="0"
                             placeholder="Enter years of experience"
-                            readOnly={false}
-                            className={`${getErrorInputClass(false)} placeholder:text-xs`}
+                            readOnly={!isFormEditable}
+                            {...registerField("experienceYears")}
+                            aria-invalid={!!errors.experienceYears}
+                            className={`${getErrorInputClass(!!errors.experienceYears)} placeholder:text-xs`}
                         />
+                        {errors.experienceYears && (
+                            <p className="text-xs text-red-600" role="alert">
+                                {errors.experienceYears.message}
+                            </p>
+                        )}
                     </div>
 
                     {/* Bio */}
@@ -108,9 +148,16 @@ function ProfessionalDetailsForm() {
                             id="bio"
                             rows={4}
                             placeholder="Write a short professional bio"
-                            readOnly={false}
-                            className={`${getErrorInputClass(false)} h-auto py-3 placeholder:text-xs resize-none`}
+                            readOnly={!isFormEditable}
+                            {...registerField("bio")}
+                            aria-invalid={!!errors.bio}
+                            className={`${getErrorInputClass(!!errors.bio)} h-auto py-3 placeholder:text-xs resize-none`}
                         />
+                        {errors.bio && (
+                            <p className="text-xs text-red-600" role="alert">
+                                {errors.bio.message}
+                            </p>
+                        )}
                     </div>
                 </div>
             </div>

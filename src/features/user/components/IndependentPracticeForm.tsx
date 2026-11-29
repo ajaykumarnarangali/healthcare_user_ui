@@ -6,8 +6,15 @@ import type { ProfessionalInfoFormData } from "../schemas/user.professional";
 import { IconMapPin } from "../../../components/Icons";
 
 
-function IndependentPracticeForm() {
+type IndependentPracticeFormProps = {
+    formManagement: {
+        isFormEditable: boolean;
+    };
+};
 
+function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProps) {
+
+    const { isFormEditable } = formManagement;
     const inputClass = `h-[42px] w-full px-3 border rounded-lg outline-none text-xs 
                         bg-slate-100 border-slate-200 text-text-muted cursor-default`;
 
@@ -21,8 +28,11 @@ function IndependentPracticeForm() {
         register: registerField,
         formState: { errors },
         setValue,
+        watch,
         getValues
     } = useFormContext<ProfessionalInfoFormData>();
+
+    const isIndependentPracticeEnabled = watch("independentPracticeEnabled") ?? false;
 
     const latitude = getValues("latitude");
     const longitude = getValues("longitude");
@@ -84,7 +94,9 @@ function IndependentPracticeForm() {
                     <input
                         id="independentPracticeEnabled"
                         type="checkbox"
+                        disabled={!isFormEditable}
                         className="h-4 w-4 shrink-0 cursor-pointer accent-primary"
+                        {...registerField("independentPracticeEnabled")}
                     />
                 </div>
 
@@ -97,9 +109,15 @@ function IndependentPracticeForm() {
                         id="clinicAddress"
                         rows={3}
                         placeholder="Enter your clinic address"
-                        readOnly={false}
-                        className={`${getErrorInputClass(false)} h-auto py-3 placeholder:text-xs resize-none`}
+                        disabled={!isIndependentPracticeEnabled || !isFormEditable}
+                        {...registerField("clinicAddress")}
+                        className={`${getErrorInputClass(!!errors.clinicAddress)} h-auto py-3 placeholder:text-xs resize-none`}
                     />
+                    {errors.clinicAddress && (
+                        <p className="text-xs text-red-600" role="alert">
+                            {errors.clinicAddress.message}
+                        </p>
+                    )}
                 </div>
 
                 {/* Consultation Modes */}
@@ -111,12 +129,17 @@ function IndependentPracticeForm() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label
                             htmlFor="offlineConsultationEnabled"
-                            className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 cursor-pointer"
+                            className={`flex items-center gap-3 p-3 rounded-lg border border-slate-200 ${isIndependentPracticeEnabled && isFormEditable
+                                ? "cursor-pointer"
+                                : "cursor-not-allowed opacity-50"
+                                }`}
                         >
                             <input
                                 id="offlineConsultationEnabled"
                                 type="checkbox"
+                                disabled={!isIndependentPracticeEnabled || !isFormEditable}
                                 className="h-4 w-4 accent-primary"
+                                {...registerField("offlineConsultationEnabled")}
                             />
                             <div className="flex flex-col gap-1">
                                 <span className="text-sm font-semibold text-text">
@@ -130,12 +153,17 @@ function IndependentPracticeForm() {
 
                         <label
                             htmlFor="onlineConsultationEnabled"
-                            className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 cursor-pointer"
+                            className={`flex items-center gap-3 p-3 rounded-lg border border-slate-200 ${isIndependentPracticeEnabled && isFormEditable
+                                ? "cursor-pointer"
+                                : "cursor-not-allowed opacity-50"
+                                }`}
                         >
                             <input
                                 id="onlineConsultationEnabled"
                                 type="checkbox"
+                                disabled={!isIndependentPracticeEnabled || !isFormEditable}
                                 className="h-4 w-4 accent-primary"
+                                {...registerField("onlineConsultationEnabled")}
                             />
                             <div className="flex flex-col gap-1">
                                 <span className="text-sm font-semibold text-text">
@@ -174,11 +202,18 @@ function IndependentPracticeForm() {
                         <button
                             type="button"
                             onClick={handleOpenMap}
-                            // disabled={!isFormEditable}
-                            className="w-fit flex items-center gap-2 text-[13px] font-semibold text-primary border border-primary rounded-lg px-4 py-[10px] hover:bg-primary hover:text-white transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                            disabled={!isIndependentPracticeEnabled || !isFormEditable}
+                            className={`w-fit flex items-center gap-2 text-[13px] font-semibold
+                                        text-primary border border-primary rounded-lg px-4 py-[10px]
+                                        transition-colors duration-200
+                                        ${isIndependentPracticeEnabled && isFormEditable
+                                    ? "hover:bg-primary hover:text-white cursor-pointer"
+                                    : "opacity-50 cursor-not-allowed"
+                                }`}
                         >
-                            Pick Hospital Location
+                            Pick Clinic Location
                         </button>
+
                         {latitude && longitude && (
                             <div className="text-xs text-text-muted bg-slate-50 rounded-lg p-3">
                                 <p className="font-semibold text-slate-700 flex items-center gap-1 mb-1">
@@ -192,10 +227,14 @@ function IndependentPracticeForm() {
                     {isMapOpen && (
                         <div className="absolute inset-0 z-50">
                             <LocationPicker
-                                currentLocation={{
-                                    latitude: Number(latitude),
-                                    longitude: Number(longitude)
-                                }}
+                                currentLocation={
+                                    latitude !== undefined && longitude !== undefined
+                                        ? {
+                                            latitude,
+                                            longitude,
+                                        }
+                                        : undefined
+                                }
                                 onLocationSelect={handleLocationSelect}
                                 onClose={handleCloseMap}
                             />

@@ -5,6 +5,7 @@ function ProfessionalInfo() {
 
     const {
         mode,
+        initFormData,
         handleFormSubmit
     } = useProfessionalInfo();
 
@@ -12,7 +13,7 @@ function ProfessionalInfo() {
         <div className="p-4 lg:p-6 w-full h-full">
             <div className="max-w-[720px]">
                 <ProfessionalInfoForm
-                    {...{ mode, handleFormSubmit }}
+                    {...{ mode, initFormData, handleFormSubmit }}
                 />
             </div>
         </div>

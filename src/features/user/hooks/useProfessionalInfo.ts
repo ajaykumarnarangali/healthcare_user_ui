@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ProfessionalInfoInitFormData, type ProfessionalInfoSubmitData } from "../schemas/user.professional";
 
 
 
@@ -6,7 +7,8 @@ export function useProfessionalInfo() {
 
 
     const [mode, setMode] = useState<"create" | "edit">("create");
-    async function handleFormSubmit(data: any) {
+    const [initFormData, setInitFormData] = useState(ProfessionalInfoInitFormData);
+    async function handleFormSubmit(data: ProfessionalInfoSubmitData) {
 
         console.log(data)
 
@@ -15,6 +17,7 @@ export function useProfessionalInfo() {
 
     return {
         mode,
+        initFormData,
         handleFormSubmit
     }
 
