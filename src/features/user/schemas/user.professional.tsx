@@ -54,6 +54,7 @@ export const professionalInfoSchema = z.object({
                 .max(500, "Clinic address cannot exceed 500 characters")
                 .optional()
         )
+        .nullable()
         .optional(),
 
     bio: z
@@ -73,11 +74,13 @@ export const professionalInfoSchema = z.object({
     latitude: z.number()
         .min(-90, "Latitude must be between -90 and 90")
         .max(90, "Latitude must be between -90 and 90")
+        .nullable()
         .optional(),
 
     longitude: z.number()
         .min(-180, "Longitude must be between -180 and 180")
         .max(180, "Longitude must be between -180 and 180")
+        .nullable()
         .optional(),
 
     offlineConsultationEnabled: z.boolean().optional(),
@@ -120,12 +123,18 @@ export function getProfessionalSchema(mode: "create" | "edit") {
             }
 
             if (
+                data.independentPracticeEnabled &&
                 !data.offlineConsultationEnabled &&
                 !data.onlineConsultationEnabled
             ) {
                 ctx.addIssue({
                     code: "custom",
                     path: ["offlineConsultationEnabled"],
+                    message: "Select at least one consultation mode",
+                });
+                ctx.addIssue({
+                    code: "custom",
+                    path: ["onlineConsultationEnabled"],
                     message: "Select at least one consultation mode",
                 });
             }

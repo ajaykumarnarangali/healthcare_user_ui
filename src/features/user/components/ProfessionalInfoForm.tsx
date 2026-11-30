@@ -12,8 +12,12 @@ import { useState } from "react";
 
 interface ProfessionalInfoFormProps {
     mode: "create" | "edit";
-    initFormData: ProfessionalInfoFormData
-    handleFormSubmit: (data: ProfessionalInfoSubmitData) => Promise<void>;
+    initFormData: ProfessionalInfoFormData;
+    handleFormSubmit: (
+        data: ProfessionalInfoSubmitData,
+        dirtyFields: Partial<Record<keyof ProfessionalInfoSubmitData, boolean>>
+    ) => Promise<void>;
+    
 }
 function ProfessionalInfoForm({ mode, initFormData, handleFormSubmit }: ProfessionalInfoFormProps) {
 
@@ -29,7 +33,8 @@ function ProfessionalInfoForm({ mode, initFormData, handleFormSubmit }: Professi
             <FormProvider {...methods}>
                 <form className="pb-4 md:pb-6 lg:pb-10"
                     onSubmit={methods.handleSubmit(
-                        handleFormSubmit,
+                        (data) =>
+                            handleFormSubmit(data, methods.formState.dirtyFields),
                         (errors) => console.log("Form validation errors:", errors)
                     )}
                 >

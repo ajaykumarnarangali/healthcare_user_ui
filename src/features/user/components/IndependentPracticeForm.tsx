@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import LocationPicker from "./LocationPicker";
 import { useFormContext } from "react-hook-form";
 import type { Location } from '../types/user.professional';
@@ -26,16 +26,20 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
 
     const {
         register: registerField,
-        formState: { errors },
+        formState: { errors, defaultValues },
         setValue,
-        watch,
-        getValues
+        trigger,
+        watch
     } = useFormContext<ProfessionalInfoFormData>();
 
     const isIndependentPracticeEnabled = watch("independentPracticeEnabled") ?? false;
 
-    const latitude = getValues("latitude");
-    const longitude = getValues("longitude");
+    const latitude = watch("latitude");
+    const longitude = watch("longitude");
+
+
+    const offlineField = registerField("offlineConsultationEnabled");
+    const onlineField = registerField("onlineConsultationEnabled");
 
     const [isMapOpen, setIsMapOpen] = useState<boolean>(false);
     const ContainerRef = useRef<HTMLDivElement>(null);
@@ -47,8 +51,6 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
         ) {
             return;
         }
-
-        console.log(location)
 
         setValue("latitude", Number(location.latitude));
         setValue("longitude", Number(location.longitude));
@@ -68,6 +70,23 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
     const handleCloseMap = useCallback(() => {
         setIsMapOpen(false);
     }, []);
+
+    useEffect(() => {
+        if (!isIndependentPracticeEnabled) {
+            setValue("clinicAddress", defaultValues?.clinicAddress);
+            setValue("offlineConsultationEnabled", defaultValues?.offlineConsultationEnabled);
+            setValue("onlineConsultationEnabled", defaultValues?.onlineConsultationEnabled);
+            setValue("latitude", defaultValues?.latitude);
+            setValue("longitude", defaultValues?.longitude);
+            trigger([
+                "clinicAddress",
+                "offlineConsultationEnabled",
+                "onlineConsultationEnabled",
+                "latitude",
+                "longitude",
+            ]);
+        }
+    }, [isIndependentPracticeEnabled]);
 
     return (
         <div
@@ -136,10 +155,17 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
                         >
                             <input
                                 id="offlineConsultationEnabled"
+                                className="h-4 w-4 accent-primary"
                                 type="checkbox"
                                 disabled={!isIndependentPracticeEnabled || !isFormEditable}
-                                className="h-4 w-4 accent-primary"
-                                {...registerField("offlineConsultationEnabled")}
+                                {...offlineField}
+                                onChange={async (e) => {
+                                    await offlineField.onChange(e);
+                                    await trigger([
+                                        "offlineConsultationEnabled",
+                                        "onlineConsultationEnabled",
+                                    ]);
+                                }}
                             />
                             <div className="flex flex-col gap-1">
                                 <span className="text-sm font-semibold text-text">
@@ -163,7 +189,14 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
                                 type="checkbox"
                                 disabled={!isIndependentPracticeEnabled || !isFormEditable}
                                 className="h-4 w-4 accent-primary"
-                                {...registerField("onlineConsultationEnabled")}
+                                {...onlineField}
+                                onChange={async (e) => {
+                                    await onlineField.onChange(e);
+                                    await trigger([
+                                        "offlineConsultationEnabled",
+                                        "onlineConsultationEnabled",
+                                    ]);
+                                }}
                             />
                             <div className="flex flex-col gap-1">
                                 <span className="text-sm font-semibold text-text">
@@ -176,6 +209,14 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
                         </label>
                     </div>
                 </div>
+                {errors.offlineConsultationEnabled &&
+                    errors.onlineConsultationEnabled && (
+                        <p className="text-xs text-red-600" role="alert">
+                            {errors.offlineConsultationEnabled.message}
+                        </p>
+                    )
+                }
+
 
                 {/* clinic location */}
                 <div
