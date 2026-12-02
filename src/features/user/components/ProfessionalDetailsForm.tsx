@@ -128,7 +128,7 @@ function ProfessionalDetailsForm({ formManagement }: ProfessionalDetailsFormProp
                             min="0"
                             placeholder="Enter years of experience"
                             readOnly={!isFormEditable}
-                            {...registerField("experienceYears")}
+                            {...registerField("experienceYears", { valueAsNumber: true })}
                             aria-invalid={!!errors.experienceYears}
                             className={`${getErrorInputClass(!!errors.experienceYears)} placeholder:text-xs`}
                         />

@@ -1,4 +1,5 @@
 import { api } from "../../../services/api";
+import type { ProfessionalInfoSubmitData } from "../schemas/user.professional";
 
 export async function getUserProfile() {
     const response = await api.get("/user/profile");
@@ -21,6 +22,12 @@ export async function updateUserProfile(data: FormData) {
             "Content-Type": "multipart/form-data",
         },
     });
+
+    return response.data;
+}
+
+export async function createProfessionalProfile(data: ProfessionalInfoSubmitData) {
+    const response = await api.post("/doctor/professional-info", data);
 
     return response.data;
 }

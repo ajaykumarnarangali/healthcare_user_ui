@@ -9,11 +9,18 @@ export function getApiErrorMessage(
             return "Unable to connect to the server. Please check your connection and try again.";
         }
 
-        return err.response.data?.message ?? fallback;
+        const message = err.response.data?.message ?? fallback;
+        const parts = message.split(":");
+
+        return parts.length > 1
+            ? parts.slice(1).join(":").trim()
+            : message;
     }
 
     if (err instanceof Error) {
-        return err.message;
+        const parts = err.message.split(":");
+        console.log("error message", err.message);
+        return parts.length > 1 ? parts.slice(1).join(":").trim() : err.message;
     }
 
     return fallback;

@@ -12,15 +12,9 @@ export const professionalInfoSchema = z.object({
         )
         .optional(),
 
-    experienceYears: z.string()
-        .trim()
-        .transform(value => value === "" ? undefined : Number(value))
-        .pipe(
-            z.number()
-                .min(0, "Experience cannot be negative")
-                .optional()
-        )
-        .optional(),
+    experienceYears: z.number()
+        .min(0, "Experience cannot be negative")
+        .max(60, "Experience cannot exceed 60 years"),
 
     specialization: z.string()
         .trim()
@@ -158,7 +152,7 @@ export type ProfessionalInfoSubmitData = z.output<typeof professionalInfoSchema>
 
 export const ProfessionalInfoInitFormData: ProfessionalInfoFormData = {
     licenseNumber: "",
-    experienceYears: "",
+    experienceYears: 0,
     specialization: "",
     qualification: "",
     clinicAddress: "",

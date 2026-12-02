@@ -70,6 +70,31 @@ export function createFormData<T extends Record<string, unknown>>(
 }
 
 
+/**
+ * Creates a payload from the provided object.
+ * "all"   - Includes all valid fields.
+ * "dirty" - Includes only modified fields.
+ */
+export function createPayload<T extends Record<string, unknown>>(
+    data: T,
+    type: "all" | "dirty",
+    dirtyFields?: Partial<Record<keyof T, boolean>>
+): Partial<T> {
+    const payload: Partial<T> = {};
+
+    Object.entries(data).forEach(([key, value]) => {
+        if (type === "dirty" && !dirtyFields?.[key as keyof T]) {
+            return;
+        }
+
+        if (value === undefined) return;
+
+        payload[key as keyof T] = value as T[keyof T];
+    });
+
+    return payload;
+}
+
 export function isFormDataEmpty(formData: FormData): boolean {
     let isEmpty = true;
 
@@ -78,4 +103,8 @@ export function isFormDataEmpty(formData: FormData): boolean {
     });
 
     return isEmpty;
+}
+
+export function isPayloadEmpty(payload: Record<string, unknown>): boolean {
+    return Object.keys(payload).length === 0;
 }

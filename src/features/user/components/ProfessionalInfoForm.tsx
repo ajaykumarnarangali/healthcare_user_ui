@@ -1,4 +1,4 @@
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, type UseFormReset } from "react-hook-form";
 import IndependentPracticeForm from "./IndependentPracticeForm";
 import ProfessionalDetailsForm from "./ProfessionalDetailsForm";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -7,7 +7,7 @@ import {
     type ProfessionalInfoFormData,
     type ProfessionalInfoSubmitData
 } from "../schemas/user.professional";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 
 interface ProfessionalInfoFormProps {
@@ -15,9 +15,10 @@ interface ProfessionalInfoFormProps {
     initFormData: ProfessionalInfoFormData;
     handleFormSubmit: (
         data: ProfessionalInfoSubmitData,
-        dirtyFields: Partial<Record<keyof ProfessionalInfoSubmitData, boolean>>
+        dirtyFields: Partial<Record<keyof ProfessionalInfoSubmitData, boolean>>,
+        reset: UseFormReset<ProfessionalInfoFormData>
     ) => Promise<void>;
-    
+
 }
 function ProfessionalInfoForm({ mode, initFormData, handleFormSubmit }: ProfessionalInfoFormProps) {
 
@@ -28,13 +29,22 @@ function ProfessionalInfoForm({ mode, initFormData, handleFormSubmit }: Professi
         defaultValues: initFormData
     });
 
+    const handleCancel = () => {
+        methods.reset();
+        setFormEditable(false);
+    }
+
+    useEffect(() => {
+        setFormEditable(mode === "create");
+    }, [mode]);
+
     return (
         <div>
             <FormProvider {...methods}>
                 <form className="pb-4 md:pb-6 lg:pb-10"
                     onSubmit={methods.handleSubmit(
                         (data) =>
-                            handleFormSubmit(data, methods.formState.dirtyFields),
+                            handleFormSubmit(data, methods.formState.dirtyFields, methods.reset),
                         (errors) => console.log("Form validation errors:", errors)
                     )}
                 >
@@ -63,7 +73,7 @@ function ProfessionalInfoForm({ mode, initFormData, handleFormSubmit }: Professi
                                 <>
                                     <button
                                         type="button"
-                                        // onClick={handleCancel}
+                                        onClick={handleCancel}
                                         className="flex gap-2 text-[13px] text-text border rounded-lg border-[#E1E5EA] items-center px-4 py-[10px]"
                                     >
                                         Cancel
