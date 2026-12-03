@@ -31,3 +31,11 @@ export async function createProfessionalProfile(data: ProfessionalInfoSubmitData
 
     return response.data;
 }
+
+export async function getProfessionalProfile(signal: AbortSignal) {
+    const response = await api.get("/doctor/professional-info", {
+        signal,
+    });
+
+    return response.data;
+}

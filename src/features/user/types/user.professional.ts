@@ -4,7 +4,7 @@ export type Location = {
 };
 
 export type LocationPickerProps = {
-    currentLocation?: Location,
+    currentLocation?: Location | undefined,
     onClose: () => void;
     onLocationSelect: (location: Location) => void;
 };

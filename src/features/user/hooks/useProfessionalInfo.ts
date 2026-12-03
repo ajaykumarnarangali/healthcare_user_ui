@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     ProfessionalInfoInitFormData,
     type ProfessionalInfoSubmitData
@@ -21,8 +21,66 @@ export function useProfessionalInfo() {
     const [mode, setMode] = useState<"create" | "edit">("create");
     const [initFormData, setInitFormData] = useState(ProfessionalInfoInitFormData);
 
-    async function getProfessionalInfo() {
+    const [isFetching, setFetching] = useState<boolean>(true);
+    const [fetchError, setFetchError] = useState<string | null>(null);
 
+    useEffect(() => {
+        const controller = new AbortController();
+        getProfessionalInfo(controller.signal);
+        return () => controller.abort()
+    }, []);
+
+    async function getProfessionalInfo(signal: AbortSignal) {
+        setFetching(true);
+        setFetchError(null);
+        try {
+            const result = await userService.getProfessionalProfile(signal);
+            if (signal.aborted) return;
+            if (result && result.data) {
+                const {
+                    clinicAddress,
+                    latitude,
+                    longitude,
+                    offlineConsultationEnabled,
+                    onlineConsultationEnabled,
+                    ...professionalInitialValues
+                } = ProfessionalInfoInitFormData;
+
+                const clinicInitialValues = {
+                    clinicAddress,
+                    latitude,
+                    longitude,
+                    offlineConsultationEnabled,
+                    onlineConsultationEnabled,
+                };
+
+                console.log("dsat",result.data)
+
+                const professionalForm = mapResponseToInitialState(
+                    professionalInitialValues,
+                    result.data.professionalInfo ?? {}
+                );
+
+                const clinicForm = mapResponseToInitialState(
+                    clinicInitialValues,
+                    result.data.clinicInfo ?? {}
+                );
+                if (result.data.professionalInfo?.id) {
+                    setMode("edit");
+                }
+                setInitFormData({
+                    ...professionalForm,
+                    ...clinicForm,
+                });
+            }
+        } catch (error) {
+            if (signal.aborted) return;
+            setFetchError(getApiErrorMessage(error));
+        } finally {
+            if (!signal.aborted) {
+                setFetching(false);
+            }
+        }
     }
 
     async function handleFormSubmit(
@@ -43,9 +101,6 @@ export function useProfessionalInfo() {
             mode === "create"
                 ? createPayload(data, "all")
                 : createPayload(data, "dirty", dirtyFields);
-
-
-        console.log("payload", payload);
 
         const payloadEmpty = isPayloadEmpty(payload);
 
@@ -102,11 +157,11 @@ export function useProfessionalInfo() {
         }
     }
 
-
     return {
         mode,
+        isFetching,
+        fetchError,
         initFormData,
         handleFormSubmit
     }
-
 }

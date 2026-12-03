@@ -269,11 +269,8 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
                         <div className="absolute inset-0 z-50">
                             <LocationPicker
                                 currentLocation={
-                                    latitude !== undefined && longitude !== undefined
-                                        ? {
-                                            latitude,
-                                            longitude,
-                                        }
+                                    typeof latitude === "number" && typeof longitude === "number"
+                                        ? { latitude, longitude }
                                         : undefined
                                 }
                                 onLocationSelect={handleLocationSelect}
