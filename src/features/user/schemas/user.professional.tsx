@@ -80,6 +80,14 @@ export const professionalInfoSchema = z.object({
 
     offlineConsultationEnabled: z.boolean().optional(),
     onlineConsultationEnabled: z.boolean().optional(),
+
+    offlineConsultationFee: z.number()
+        .min(0, "Offline consultation fee cannot be negative")
+        .optional(),
+
+    onlineConsultationFee: z.number()
+        .min(0, "Online consultation fee cannot be negative")
+        .optional()
 });
 
 export function getProfessionalSchema(mode: "create" | "edit") {
@@ -117,20 +125,33 @@ export function getProfessionalSchema(mode: "create" | "edit") {
                 }
             }
 
-            if (
-                data.independentPracticeEnabled &&
-                !data.offlineConsultationEnabled &&
-                !data.onlineConsultationEnabled
-            ) {
+            if (!data.offlineConsultationEnabled && !data.onlineConsultationEnabled) {
                 ctx.addIssue({
                     code: "custom",
                     path: ["offlineConsultationEnabled"],
                     message: "Select at least one consultation mode",
                 });
+
                 ctx.addIssue({
                     code: "custom",
                     path: ["onlineConsultationEnabled"],
                     message: "Select at least one consultation mode",
+                });
+            }
+
+            if (data.offlineConsultationEnabled && data.offlineConsultationFee == null) {
+                ctx.addIssue({
+                    code: "custom",
+                    path: ["offlineConsultationFee"],
+                    message: "Offline consultation fee is required",
+                });
+            }
+
+            if (data.onlineConsultationEnabled && data.onlineConsultationFee == null) {
+                ctx.addIssue({
+                    code: "custom",
+                    path: ["onlineConsultationFee"],
+                    message: "Online consultation fee is required",
                 });
             }
         }
@@ -163,4 +184,6 @@ export const ProfessionalInfoInitFormData: ProfessionalInfoFormData = {
     longitude: undefined,
     offlineConsultationEnabled: false,
     onlineConsultationEnabled: false,
+    offlineConsultationFee: undefined,
+    onlineConsultationFee: undefined,
 };

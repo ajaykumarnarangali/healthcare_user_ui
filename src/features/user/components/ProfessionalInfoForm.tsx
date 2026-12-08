@@ -7,7 +7,7 @@ import {
     type ProfessionalInfoFormData,
     type ProfessionalInfoSubmitData
 } from "../schemas/user.professional";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 
 interface ProfessionalInfoFormProps {

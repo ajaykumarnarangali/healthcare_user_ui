@@ -37,9 +37,11 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
     const latitude = watch("latitude");
     const longitude = watch("longitude");
 
-
     const offlineField = registerField("offlineConsultationEnabled");
     const onlineField = registerField("onlineConsultationEnabled");
+
+    const isOfflineEnabled = watch("offlineConsultationEnabled");
+    const isOnlineEnabled = watch("onlineConsultationEnabled");
 
     const [isMapOpen, setIsMapOpen] = useState<boolean>(false);
     const ContainerRef = useRef<HTMLDivElement>(null);
@@ -51,7 +53,7 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
         ) {
             return;
         }
-        console.log("lcoation", location)
+
         setValue("latitude", Number(location.latitude), {
             shouldDirty: true,
             shouldValidate: true,
@@ -96,10 +98,12 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
     }, [isIndependentPracticeEnabled]);
 
     return (
+
         <div
             ref={ContainerRef}
             className="p-3 mt-4 pt-4 pb-6 lg:p-6 rounded-xl border border-slate-200
-            bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)]">
+    bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)]"
+        >
             <h2 className="mb-3 lg:mb-6 text-sm font-bold text-text">
                 Independent Practice
             </h2>
@@ -216,22 +220,74 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
                         </label>
                     </div>
                 </div>
+
                 {errors.offlineConsultationEnabled &&
                     errors.onlineConsultationEnabled && (
-                        <p className="text-xs text-red-600" role="alert">
+                        <p className="text-xs text-red-600 md:col-span-2" role="alert">
                             {errors.offlineConsultationEnabled.message}
                         </p>
                     )
                 }
 
+                {/* Offline Consultation Fee */}
+                {isIndependentPracticeEnabled && isOfflineEnabled && (
+                    <div className="flex flex-col gap-2">
+                        <label htmlFor="offlineConsultationFee" className="text-xs uppercase font-semibold text-text-muted">
+                            Offline Consultation Fee
+                        </label>
+                        <input
+                            id="offlineConsultationFee"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="Enter offline consultation fee"
+                            disabled={!isFormEditable}
+                            {...registerField("offlineConsultationFee", {
+                                valueAsNumber: true,
+                            })}
+                            className={getErrorInputClass(!!errors.offlineConsultationFee)}
+                        />
+                        {errors.offlineConsultationFee && (
+                            <p className="text-xs text-red-600" role="alert">
+                                {errors.offlineConsultationFee.message}
+                            </p>
+                        )}
+                    </div>
+                )}
 
-                {/* clinic location */}
+                {/* Online Consultation Fee */}
+                {isIndependentPracticeEnabled && isOnlineEnabled && (
+                    <div className="flex flex-col gap-2">
+                        <label htmlFor="onlineConsultationFee" className="text-xs uppercase font-semibold text-text-muted">
+                            Online Consultation Fee
+                        </label>
+                        <input
+                            id="onlineConsultationFee"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="Enter online consultation fee"
+                            disabled={!isFormEditable}
+                            {...registerField("onlineConsultationFee", {
+                                valueAsNumber: true,
+                            })}
+                            className={getErrorInputClass(!!errors.onlineConsultationFee)}
+                        />
+                        {errors.onlineConsultationFee && (
+                            <p className="text-xs text-red-600" role="alert">
+                                {errors.onlineConsultationFee.message}
+                            </p>
+                        )}
+                    </div>
+                )}
+
+                {/* Clinic Location */}
                 <div
                     className={`p-3 relative overflow-hidden pt-4 pb-6 mb-6 lg:p-6 rounded-xl border
-                            border-slate-200 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)]
-                            transition-all duration-1000 ease-in-out
-                            ${isMapOpen ? "h-[400px]" : "h-auto"}
-                            md:col-span-2`}
+                border-slate-200 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)]
+                transition-all duration-1000 ease-in-out
+                ${isMapOpen ? "h-[400px]" : "h-auto"}
+                md:col-span-2`}
                 >
                     <h2 className="mb-3 lg:mb-6 text-sm font-bold text-text">
                         Clinic Location
@@ -252,9 +308,9 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
                             onClick={handleOpenMap}
                             disabled={!isIndependentPracticeEnabled || !isFormEditable}
                             className={`w-fit flex items-center gap-2 text-[13px] font-semibold
-                                        text-primary border border-primary rounded-lg px-4 py-[10px]
-                                        transition-colors duration-200
-                                        ${isIndependentPracticeEnabled && isFormEditable
+                        text-primary border border-primary rounded-lg px-4 py-[10px]
+                        transition-colors duration-200
+                        ${isIndependentPracticeEnabled && isFormEditable
                                     ? "hover:bg-primary hover:text-white cursor-pointer"
                                     : "opacity-50 cursor-not-allowed"
                                 }`}
@@ -272,6 +328,7 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
                             </div>
                         )}
                     </div>
+
                     {isMapOpen && (
                         <div className="absolute inset-0 z-50">
                             <LocationPicker

@@ -36,13 +36,14 @@ export function useProfessionalInfo() {
             const result = await userService.getProfessionalProfile(signal);
             if (signal.aborted) return;
             if (result && result.data) {
-                console.log(result)
                 const {
                     clinicAddress,
                     latitude,
                     longitude,
                     offlineConsultationEnabled,
                     onlineConsultationEnabled,
+                    offlineConsultationFee,
+                    onlineConsultationFee,
                     ...professionalInitialValues
                 } = ProfessionalInfoInitFormData;
 
@@ -52,6 +53,8 @@ export function useProfessionalInfo() {
                     longitude,
                     offlineConsultationEnabled,
                     onlineConsultationEnabled,
+                    offlineConsultationFee,
+                    onlineConsultationFee,
                 };
 
                 const professionalForm = mapResponseToInitialState(
@@ -127,6 +130,8 @@ export function useProfessionalInfo() {
                 longitude,
                 offlineConsultationEnabled,
                 onlineConsultationEnabled,
+                offlineConsultationFee,
+                onlineConsultationFee,
                 ...professionalInitialValues
             } = initFormData;
 
@@ -136,6 +141,8 @@ export function useProfessionalInfo() {
                 longitude,
                 offlineConsultationEnabled,
                 onlineConsultationEnabled,
+                offlineConsultationFee,
+                onlineConsultationFee,
             };
 
             const professionalForm = mapResponseToInitialState(
