@@ -17,7 +17,6 @@ import type { UseFormReset } from "react-hook-form";
 
 export function useProfessionalInfo() {
 
-
     const [mode, setMode] = useState<"create" | "edit">("create");
     const [initFormData, setInitFormData] = useState(ProfessionalInfoInitFormData);
 
@@ -37,6 +36,7 @@ export function useProfessionalInfo() {
             const result = await userService.getProfessionalProfile(signal);
             if (signal.aborted) return;
             if (result && result.data) {
+                console.log(result)
                 const {
                     clinicAddress,
                     latitude,
@@ -53,8 +53,6 @@ export function useProfessionalInfo() {
                     offlineConsultationEnabled,
                     onlineConsultationEnabled,
                 };
-
-                console.log("dsat",result.data)
 
                 const professionalForm = mapResponseToInitialState(
                     professionalInitialValues,
@@ -115,7 +113,7 @@ export function useProfessionalInfo() {
                 result = await userService.createProfessionalProfile(payload as ProfessionalInfoSubmitData);
                 setMode("edit");
             } else {
-
+                result = await userService.updateProfessionalProfile(payload as ProfessionalInfoSubmitData);
             }
             toast.success(result.message);
         } catch (error) {
@@ -130,7 +128,7 @@ export function useProfessionalInfo() {
                 offlineConsultationEnabled,
                 onlineConsultationEnabled,
                 ...professionalInitialValues
-            } = ProfessionalInfoInitFormData;
+            } = initFormData;
 
             const clinicInitialValues = {
                 clinicAddress,

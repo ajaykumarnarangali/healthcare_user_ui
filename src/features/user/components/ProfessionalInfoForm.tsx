@@ -34,17 +34,15 @@ function ProfessionalInfoForm({ mode, initFormData, handleFormSubmit }: Professi
         setFormEditable(false);
     }
 
-    useEffect(() => {
-        setFormEditable(mode === "create");
-    }, [mode]);
-
     return (
         <div>
             <FormProvider {...methods}>
                 <form className="pb-4 md:pb-6 lg:pb-10"
                     onSubmit={methods.handleSubmit(
                         (data) =>
-                            handleFormSubmit(data, methods.formState.dirtyFields, methods.reset),
+                            handleFormSubmit(data, methods.formState.dirtyFields, methods.reset)
+                                .then(() => setFormEditable(false))
+                                .catch((error) => console.error(error)),
                         (errors) => console.log("Form validation errors:", errors)
                     )}
                 >
@@ -100,7 +98,7 @@ function ProfessionalInfoForm({ mode, initFormData, handleFormSubmit }: Professi
                     </div>
                 </form>
             </FormProvider>
-        </div>
+        </div >
     )
 }
 

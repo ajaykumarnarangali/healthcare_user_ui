@@ -39,3 +39,11 @@ export async function getProfessionalProfile(signal: AbortSignal) {
 
     return response.data;
 }
+
+export async function updateProfessionalProfile(
+    data: ProfessionalInfoSubmitData
+) {
+    const response = await api.patch("/doctor/professional-info", data);
+
+    return response.data;
+}

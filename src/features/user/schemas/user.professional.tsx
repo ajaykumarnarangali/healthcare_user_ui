@@ -14,7 +14,8 @@ export const professionalInfoSchema = z.object({
 
     experienceYears: z.number()
         .min(0, "Experience cannot be negative")
-        .max(60, "Experience cannot exceed 60 years"),
+        .max(60, "Experience cannot exceed 60 years")
+        .optional(),
 
     specialization: z.string()
         .trim()

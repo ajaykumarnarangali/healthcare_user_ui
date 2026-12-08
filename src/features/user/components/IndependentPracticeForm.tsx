@@ -51,10 +51,17 @@ function IndependentPracticeForm({ formManagement }: IndependentPracticeFormProp
         ) {
             return;
         }
+        console.log("lcoation", location)
+        setValue("latitude", Number(location.latitude), {
+            shouldDirty: true,
+            shouldValidate: true,
+        });
 
-        setValue("latitude", Number(location.latitude));
-        setValue("longitude", Number(location.longitude));
-    }, []);
+        setValue("longitude", Number(location.longitude), {
+            shouldDirty: true,
+            shouldValidate: true,
+        });
+    }, [setValue]);
 
     function handleOpenMap() {
         setIsMapOpen(true);
