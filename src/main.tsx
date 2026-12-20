@@ -5,12 +5,15 @@ import { store } from "./store/store";
 import "./index.css";
 import App from "./App.tsx";
 import AuthInitializer from "./features/auth/components/AuthInitializer.tsx";
+import SocketInitializer from "./components/SocketInitializer.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Provider store={store}>
       <AuthInitializer>
-        <App />
+        <SocketInitializer>
+          <App />
+        </SocketInitializer>
       </AuthInitializer>
     </Provider>
   </StrictMode>,

@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 
 import authReducer from "./slices/authSlice";
 import userReducer from "./slices/userSlice";
+import notificationReducer from "./slices/notificationSlice";
 import permissionReducer from "./slices/permissionSlice";
 
 export const store = configureStore({
@@ -9,6 +10,7 @@ export const store = configureStore({
         auth: authReducer,
         user: userReducer,
         permissions: permissionReducer,
+        notification: notificationReducer
     },
 });
 

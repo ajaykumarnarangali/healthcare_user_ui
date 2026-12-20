@@ -12,6 +12,11 @@ export {
 } from "./userSlice";
 
 export {
+    setNotificationCount,
+    incrementNotificationCount
+} from "./notificationSlice";
+
+export {
     setPermissions,
     clearPermissions,
 } from "./permissionSlice";

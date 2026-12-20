@@ -5,6 +5,7 @@ import { signOut } from "../services/auth.service";
 import { useAppDispatch } from "../../../hooks/useAppDispatch ";
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
 import { clearPermissions, clearUser, logout } from "../../../store/slices";
+import { socket } from "../../../utils/socket";
 
 export function useLogOut() {
 
@@ -30,6 +31,8 @@ export function useLogOut() {
         } catch (error) {
             toast.error(getApiErrorMessage(error));
         } finally {
+            socket.disconnect();
+
             dispatch(clearPermissions());
             dispatch(clearUser());
             dispatch(logout());
