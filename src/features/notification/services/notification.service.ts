@@ -5,7 +5,7 @@ export async function getUserNotifications(
     query: NotificationQuery,
     signal: AbortSignal
 ) {
-    const response = await api.get("/api/notifications", {
+    const response = await api.get("/notifications", {
         params: query,
         signal,
     });

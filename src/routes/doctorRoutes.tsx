@@ -3,6 +3,7 @@ import DoctorLayout from "../layouts/DoctorLayout";
 import DoctorDashboard from "../features/dashboard/pages/DoctorDashboard";
 import ProfileManagement from "../features/user/pages/ProfileManagement";
 import ProfessionalInfo from "../features/user/pages/ProfessionalInfo";
+import NotificationManagement from "../features/notification/pages/NotificationManagement";
 
 const doctorRoutes: RouteObject[] = [
     {
@@ -46,7 +47,7 @@ const doctorRoutes: RouteObject[] = [
             },
             {
                 path: "notifications",
-                element: <div>Doctor Notifications</div>,
+                element: <NotificationManagement />,
             },
             {
                 path: "earnings",

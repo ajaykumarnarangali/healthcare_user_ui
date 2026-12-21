@@ -32,8 +32,8 @@ function NotificationHeader({
             <div className="flex items-center rounded-lg border border-border overflow-hidden">
                 <button
                     onClick={() => handleTabChange("ALL")}
-                    className={`px-5 py-2 text-sm font-medium ${activeTab === "ALL"
-                            ? "bg-primary text-white"
+                    className={`px-4 py-2 text-sm font-medium ${activeTab === "ALL"
+                            ? "bg-primary text-white border-primary"
                             : "text-text-muted"
                         }`}
                 >
@@ -42,8 +42,8 @@ function NotificationHeader({
 
                 <button
                     onClick={() => handleTabChange("UNREAD")}
-                    className={`px-5 py-2 text-sm font-medium ${activeTab === "UNREAD"
-                            ? "bg-primary text-white"
+                    className={`px-3 py-2 text-sm font-medium ${activeTab === "UNREAD"
+                            ? "bg-primary text-white border-primary"
                             : "text-text-muted"
                         }`}
                 >

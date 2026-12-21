@@ -2,7 +2,7 @@ import type { RouteObject } from "react-router-dom";
 import PatientLayout from "../layouts/PatientLayout";
 import PatientDashboard from "../features/dashboard/pages/PatientDashboard";
 import ProfileManagement from "../features/user/pages/ProfileManagement";
-
+import NotificationManagement from "../features/notification/pages/NotificationManagement";
 
 const patientRoutes: RouteObject[] = [
     {
@@ -38,7 +38,7 @@ const patientRoutes: RouteObject[] = [
             },
             {
                 path: "notifications",
-                element: <div>Patient Notifications</div>,
+                element: <NotificationManagement />,
             },
             {
                 path: "profile",

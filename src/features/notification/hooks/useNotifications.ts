@@ -3,6 +3,7 @@ import type { Notification, NotificationQuery } from "../types/notification.type
 import { getUserNotifications } from "../services/notification.service";
 import { useSearchParams } from "react-router-dom";
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
+import { socket } from "../../../utils/socket";
 
 
 export function useNotification() {
@@ -29,6 +30,7 @@ export function useNotification() {
     const [fetchError, setFetchError] = useState<string | null>(null);
 
     async function getNotifications(query: NotificationQuery, signal: AbortSignal) {
+        setFetching(true);
         setFetchError(null);
         try {
             const res = await getUserNotifications(query, signal);
@@ -51,6 +53,20 @@ export function useNotification() {
             }
         }
     }
+
+    useEffect(() => {
+        const handleNotification = (notification: Notification) => {
+            setNotifications((prev) => {
+                return [notification, ...prev]
+            })
+        };
+
+        socket.on("notification", handleNotification);
+
+        return () => {
+            socket.off("notification", handleNotification);
+        };
+    }, [socket]);
 
     useEffect(() => {
         const controller = new AbortController();
