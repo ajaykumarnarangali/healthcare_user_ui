@@ -35,9 +35,10 @@ function SocketInitializer({ children }: SocketInitializerProps) {
 
         return () => {
             socket.off("notification_increment");
-            
+
             if (!socket.connected) {
                 socket.disconnect();
+                console.log("socket disconnected");
             }
         };
     }, [accessToken]);

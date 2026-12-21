@@ -263,3 +263,41 @@ export const IconInfo = (p: IconProps) => (
 export const IconDownload = (p: IconProps) => (
     <I d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" {...p} />
 );
+
+export const IconCalendarCheck = (p: IconProps) => (
+    <svg
+        width={p.size ?? 20}
+        height={p.size ?? 20}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={p.className}
+        style={p.style}
+    >
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
+        <path d="m9 15 2 2 4-4" />
+    </svg>
+);
+
+export const IconCalendarX = (p: IconProps) => (
+    <svg
+        width={p.size ?? 20}
+        height={p.size ?? 20}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={p.className}
+        style={p.style}
+    >
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
+        <path d="m10 14 4 4m0-4-4 4" />
+    </svg>
+);
